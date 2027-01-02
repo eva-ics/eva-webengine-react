@@ -25,6 +25,7 @@ export interface StateHistoryOIDColMapping {
  * @param {StateHistoryOIDColMapping[]} mapping - OID + prop to col mapping
  * @param {(t: number) => string} [timeFormatter] - a custom time formatting function
  * @param {string} [timeColName] - time column name (used in custom formatting only)
+ * @param {boolean} [spreadsheetSafe=true] - disable only for raw machine exports
  *
  * @throws if a formula is specified but invalid
  */
@@ -33,11 +34,13 @@ export const generateStateHistoryCSV = ({
   mapping,
   timeColName,
   timeFormatter,
+  spreadsheetSafe = true,
 }: {
   data: any;
   mapping: StateHistoryOIDColMapping[];
   timeColName?: string;
   timeFormatter?: (t: number) => string;
+  spreadsheetSafe?: boolean;
 }): string | null => {
   if (!data) {
     return null;
@@ -93,5 +96,6 @@ export const generateStateHistoryCSV = ({
     cols: cols,
     data: rData,
     timeCol: timeFormatter ? undefined : "t",
+    spreadsheetSafe,
   });
 };
